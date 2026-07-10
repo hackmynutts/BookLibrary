@@ -1,0 +1,46 @@
+﻿@model List<BookLibrary.UI.Models.BookSearched>
+
+<h2>Buscar libro</h2>
+
+<form asp-action="Search" method="post" class="mb-4">
+    <div class="input-group">
+        <input type="text" name="title" class="form-control" placeholder="Título del libro" value="@ViewBag.Title" />
+        <button type="submit" class="btn btn-primary">Buscar</button>
+    </div>
+</form>
+
+@if (!Model.Any())
+{
+    <p>No se encontraron libros con ese título. Probá con otra búsqueda.</p>
+}else if (Model.Any())
+{
+    <div class="row">
+        @foreach (var libro in Model)
+        {
+            <div class="col-md-4 mb-3">
+                <div class="card">
+                    @if (!string.IsNullOrEmpty(libro.ImageUrl))
+                    {
+                        <img src="@libro.ImageUrl" class="card-img-top" alt="@libro.Titulo" />
+                    }
+                    <div class="card-body">
+                        <h5 class="card-title">@libro.Titulo</h5>
+                        <p class="card-text">
+                            @libro.Autor <br />
+                            @libro.Year — @libro.Publisher
+                        </p>
+                        <form asp-action="Add" method="post">
+                            <input type="hidden" name="Codigo" value="@libro.Codigo" />
+                            <input type="hidden" name="Titulo" value="@libro.Titulo" />
+                            <input type="hidden" name="Autor" value="@libro.Autor" />
+                            <input type="hidden" name="Year" value="@libro.Year" />
+                            <input type="hidden" name="Publisher" value="@libro.Publisher" />
+                            <input type="hidden" name="ImageUrl" value="@libro.ImageUrl" />
+                            <button type="submit" class="btn btn-success btn-sm">Agregar a mi biblioteca</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

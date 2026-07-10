@@ -1,0 +1,13 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">📚 BookLibrary</h1>
+    <p class="lead">Gestioná tu colección de libros</p>
+
+    <div class="mt-4">
+        <a asp-controller="Book" asp-action="Index" class="btn btn-primary btn-lg mx-2">Ver mi biblioteca</a>
+        <a asp-controller="Book" asp-action="Search" class="btn btn-outline-primary btn-lg mx-2">Buscar libro</a>
+    </div>
+</div>

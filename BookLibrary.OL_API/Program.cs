@@ -62,19 +62,19 @@ app.MapGet("/api/GetBookDetail", async (
 
     var http = httpFactory.CreateClient();
 
-    // --- LLAMADA 1: detalle del Work (título, autor-ref, covers) ---
-    var workResponse = await http.GetAsync($"https://openlibrary.org{key}.json");
+    // --- llamada al endpoint de book ---
+    var bookResponse = await http.GetAsync($"https://openlibrary.org{key}.json");
 
-    if (!workResponse.IsSuccessStatusCode)
+    if (!bookResponse.IsSuccessStatusCode)
         return Results.NotFound($"No se encontró el libro con el codigo de libro: '{key}'.");
 
-    var work = await workResponse.Content.ReadFromJsonAsync<OpenLibraryWorkDetail>();
-    if (work == null)
+    var book = await bookResponse.Content.ReadFromJsonAsync<OpenLibraryWorkDetail>();
+    if (book == null)
         return Results.NotFound($"No se encontró el libro con el codigo de libro: '{key}'.");
 
-    // --- LLAMADA 2: resolver el autor real ---
+    // --- consultar autor real ---
     string autor = "Autor desconocido";
-    var authorKey = work.authors?.FirstOrDefault()?.author?.key;
+    var authorKey = book.authors?.FirstOrDefault()?.author?.key;
     if (!string.IsNullOrWhiteSpace(authorKey))
     {
         var authorResponse = await http.GetAsync($"https://openlibrary.org{authorKey}.json");
@@ -85,8 +85,7 @@ app.MapGet("/api/GetBookDetail", async (
         }
     }
 
-    // year, publisher e imageUrl vienen del frontend (ya calculados bien por search.json)
-    int? coverId = work.covers?.FirstOrDefault();
+    int? coverId = book.covers?.FirstOrDefault();
     var resultImageUrl = coverId.HasValue
         ? $"https://covers.openlibrary.org/b/id/{coverId}-M.jpg"
         : (imageUrl ?? string.Empty);
@@ -94,7 +93,7 @@ app.MapGet("/api/GetBookDetail", async (
     var resultado = new BookDetailDTO
     {
         Codigo = key,
-        Titulo = work.title ?? "Sin título",
+        Titulo = book.title ?? "Sin título",
         Autor = autor,
         Year = year ?? 0,
         Publisher = publisher ?? string.Empty,

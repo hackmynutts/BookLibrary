@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="BookLibrary.API/BookLibrary.API.csproj" />
   <Project Path="BookLibrary.OL_API/BookLibrary.OL_API.csproj" Id="476d6795-b81a-46ef-8ea8-1198d1ee7a6a" />
+  <Project Path="BookLibrary.UI/BookLibrary.UI.csproj" Id="9818e835-374a-4dd3-ad63-d394e83897af" />
 </Solution>

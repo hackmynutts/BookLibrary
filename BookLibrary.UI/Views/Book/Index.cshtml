@@ -1,0 +1,61 @@
+﻿@model List<BookLibrary.UI.Models.BookDTO>
+
+<h2>Mi Biblioteca</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<a asp-action="Search" class="btn btn-primary mb-3">Buscar y agregar libro</a>
+
+@if (!Model.Any())
+{
+    <p>Todavía no agregaste ningún libro.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th></th>
+                <th>Título</th>
+                <th>Autor</th>
+                <th>Año</th>
+                <th>Editorial</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var libro in Model)
+            {
+                <tr>
+                    <td>
+                        @if (!string.IsNullOrEmpty(libro.ImageUrl))
+                        {
+                            <img src="@libro.ImageUrl" alt="@libro.Titulo" style="height:60px;" />
+                        }
+                    </td>
+                    <td>@libro.Titulo</td>
+                    <td>@libro.Autor</td>
+                    <td>@libro.Year</td>
+                    <td>@libro.Publisher</td>
+                    <td>@libro.Estado</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-codigo="@libro.Codigo" class="btn btn-sm btn-outline-primary">                            
+                            <i class="fa-solid fa-pen-to-square"></i>
+                        </a>
+                        |
+                        <form asp-action="Delete" method="post" style="display:inline" onsubmit="return confirm('¿Eliminar este libro?');">
+                            <input type="hidden" name="codigo" value="@libro.Codigo" />
+                            <button type="submit" class="btn btn-sm btn-outline-danger">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
