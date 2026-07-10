@@ -1,14 +1,14 @@
-﻿using static BookLibrary.API.Models.Book;
+﻿using BookLibrary.API.Models;
 
 namespace BookLibrary.API.DTO
 {
     public class BookAddDTO
     {
-        public required int codigo { get; set; }
-        public required string titulo { get; set; }
-        public required string autor { get; set; }
-        public int year { get; set; }
-        public string producer { get; set; } = string.Empty;
-        public Estado Estado { get; set; }
+        public required string Codigo { get; set; }
+        public required string Titulo { get; set; }
+        public required string Autor { get; set; }
+        public int Year { get; set; }
+        public string Publisher { get; set; } = string.Empty;
+        public string ImageUrl { get; set; } = string.Empty;
     }
 }

@@ -1,6 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
-
-// For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+﻿using BookLibrary.API.DTO;
+using BookLibrary.API.Services;
+using Microsoft.AspNetCore.Mvc;
 
 namespace BookLibrary.API.Controllers
 {
@@ -8,36 +8,91 @@ namespace BookLibrary.API.Controllers
     [ApiController]
     public class BookController : ControllerBase
     {
-        // GET: api/<BookController>
+        private readonly IBookServices _bookServices;
+
+        public BookController(IBookServices bookServices)
+        {
+            _bookServices = bookServices;
+        }
+
+        // GET: api/book
         [HttpGet]
-        public IEnumerable<string> Get()
+        public async Task<IActionResult> GetAll()
         {
-            return new string[] { "value1", "value2" };
+            var libros = await _bookServices.GetAllBooksAsync();
+            return Ok(libros);
         }
 
-        // GET api/<BookController>/5
-        [HttpGet("{id}")]
-        public string Get(int id)
+        // GET: api/book/detail?codigo=/works/OL18108064W
+        [HttpGet("detail")]
+        public async Task<IActionResult> GetByCodigo([FromQuery] string codigo)
         {
-            return "value";
+            if (string.IsNullOrWhiteSpace(codigo))
+                return BadRequest("El parámetro 'codigo' es requerido.");
+
+            try
+            {
+                var libro = await _bookServices.GetBookByCodeAsync(codigo);
+                return Ok(libro);
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
         }
 
-        // POST api/<BookController>
+        // GET: api/book/search?title=dune
+        [HttpGet("search")]
+        public async Task<IActionResult> SearchByTitle([FromQuery] string title)
+        {
+            if (string.IsNullOrWhiteSpace(title))
+                return BadRequest("El parámetro 'title' es requerido.");
+
+            var resultados = await _bookServices.GetBooksByTitleAsync(title);
+            return Ok(resultados);
+        }
+
+        // POST: api/book
         [HttpPost]
-        public void Post([FromBody] string value)
+        public async Task<IActionResult> Add([FromBody] BookAddDTO dto)
         {
+            var libroCreado = await _bookServices.AddBookAsync(dto);
+            return CreatedAtAction(
+                nameof(GetByCodigo),
+                new { codigo = libroCreado.Codigo },
+                libroCreado);
         }
 
-        // PUT api/<BookController>/5
-        [HttpPut("{id}")]
-        public void Put(int id, [FromBody] string value)
+        // PUT: api/book?codigo=/works/OL18108064W
+        [HttpPut]
+        public async Task<IActionResult> Update([FromQuery] string codigo, [FromBody] BookEditDTO dto)
         {
+            if (string.IsNullOrWhiteSpace(codigo))
+                return BadRequest("El parámetro 'codigo' es requerido.");
+
+            try
+            {
+                var libroActualizado = await _bookServices.UpdateBookAsync(codigo, dto);
+                return Ok(libroActualizado);
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
         }
 
-        // DELETE api/<BookController>/5
-        [HttpDelete("{id}")]
-        public void Delete(int id)
+        // DELETE: api/book?codigo=/works/OL18108064W
+        [HttpDelete]
+        public async Task<IActionResult> Delete([FromQuery] string codigo)
         {
+            if (string.IsNullOrWhiteSpace(codigo))
+                return BadRequest("El parámetro 'codigo' es requerido.");
+
+            var eliminado = await _bookServices.DeleteBookAsync(codigo);
+            if (!eliminado)
+                return NotFound($"No se encontró el libro con código {codigo}");
+
+            return NoContent();
         }
     }
 }

@@ -16,11 +16,12 @@ namespace BookLibrary.API.Data
 
             modelBuilder.Entity<Book>(entity =>
             { 
-                entity.HasKey(b => b.codigo);
-                entity.Property(b => b.titulo).HasMaxLength(500).IsRequired();
-                entity.Property(b => b.autor).IsRequired();
-                entity.Property(b => b.year).IsRequired();
-                entity.Property(b => b.producer).HasMaxLength(500);
+                entity.HasKey(b => b.Codigo);
+                entity.Property(b => b.Titulo).HasMaxLength(500).IsRequired();
+                entity.Property(b => b.Autor).IsRequired();
+                entity.Property(b => b.Year).IsRequired();
+                entity.Property(b => b.Publisher).HasMaxLength(5000);
+                entity.Property(b => b.ImageUrl).HasMaxLength(5000);
                 entity.Property(b => b.Estado).IsRequired();
             });
         }

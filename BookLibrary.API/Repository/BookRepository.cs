@@ -20,19 +20,19 @@ namespace BookLibrary.API.Repository
         }
 
         //listar un libro por su codigo
-        public async Task<Book?> GetBookByCodigoAsync(int codigo)
+        public async Task<Book?> GetBookByCodigoAsync(string codigo)
         {
-            return await _context.Books.AsNoTracking().FirstOrDefaultAsync(b => b.codigo == codigo);
+            return await _context.Books.AsNoTracking().FirstOrDefaultAsync(b => b.Codigo == codigo);
         }
 
         //listar un libro por su titulo
         public async Task<List<Book>> GetBooksByTituloAsync(string titulo)
         {
-            return await _context.Books.AsNoTracking().Where(b => b.titulo.Contains(titulo)).ToListAsync();
+            return await _context.Books.AsNoTracking().Where(b => b.Titulo.Contains(titulo)).ToListAsync();
         }
 
         //crear un libro
-        public async Task<Book> CreateBookAsync(Book book)
+        public async Task<Book> AddBookAsync(Book book)
         {
             _context.Books.Add(book);
             await _context.SaveChangesAsync();
@@ -42,22 +42,23 @@ namespace BookLibrary.API.Repository
         //actualizar un libro
         public async Task<Book?> UpdateBookAsync(Book book)
         {
-            var existingBook = await _context.Books.FindAsync(book.codigo);
+            var existingBook = await _context.Books.FindAsync(book.Codigo);
             if (existingBook == null)
             {
                 return null;
             }
-            existingBook.titulo = book.titulo;
-            existingBook.autor = book.autor;
-            existingBook.year = book.year;
-            existingBook.producer = book.producer;
+            existingBook.Titulo = book.Titulo;
+            existingBook.Autor = book.Autor;
+            existingBook.Year = book.Year;
+            existingBook.Publisher = book.Publisher;
+            existingBook.ImageUrl = book.ImageUrl;
             existingBook.Estado = book.Estado;
             await _context.SaveChangesAsync();
             return existingBook;
         }
 
         //eliminar un libro
-        public async Task<bool> DeleteBookAsync(int codigo)
+        public async Task<bool> DeleteBookAsync(string codigo)
         {
             var book = await _context.Books.FindAsync(codigo);
             if (book == null)

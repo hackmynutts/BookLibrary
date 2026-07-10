@@ -5,11 +5,11 @@ namespace BookLibrary.API.Repository
     public interface IBookRepository
     {
         Task<List<Book>> GetAllBooksAsync();
-        Task<Book?> GetBookByCodigoAsync(int codigo);
+        Task<Book?> GetBookByCodigoAsync(string codigo);
         Task<List<Book>> GetBooksByTituloAsync(string titulo);
-        Task<Book> CreateBookAsync(Book book);
+        Task<Book> AddBookAsync(Book book);
         Task<Book?> UpdateBookAsync(Book book);
-        Task<bool> DeleteBookAsync(int id);
+        Task<bool> DeleteBookAsync(string id);
 
     }
 }
