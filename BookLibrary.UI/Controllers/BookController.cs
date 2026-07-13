@@ -21,36 +21,56 @@ namespace BookLibrary.UI.Controllers
         }
 
         // GET: /Book/Search
-        public IActionResult Search()
+        [HttpGet]
+        [ActionName("Search")]
+        public async Task<IActionResult> SearchGet(string? title)
         {
-            return View(new List<BookSearched>());
+            if (string.IsNullOrWhiteSpace(title))
+                return View("Search", new List<BookSearched>());
+
+            var resultados = await _apiClient.SearchByTitleAsync(title);
+            ViewBag.Title = title;
+            return View("Search", resultados);
         }
 
         // POST: /Book/Search
         [HttpPost]
-        public async Task<IActionResult> Search(string title)
+        [ActionName("Search")]
+        public async Task<IActionResult> SearchPost(string title)
         {
             if (string.IsNullOrWhiteSpace(title))
             {
                 ModelState.AddModelError("", "Ingresá un título para buscar.");
-                return View(new List<BookSearched>());
+                return View("Search", new List<BookSearched>());
             }
 
             var resultados = await _apiClient.SearchByTitleAsync(title);
             ViewBag.Title = title;
-            return View(resultados);
+            return View("Search", resultados);
         }
 
         // POST: /Book/Add
         [HttpPost]
         public async Task<IActionResult> Add(BookAddDTO dto)
         {
+            if (!ModelState.IsValid)
+            {
+                TempData["Error"] = "Datos inválidos. Por favor, revisá el formulario.";
+                return RedirectToAction("Search", new { title = dto.Titulo });
+            }
+
+            if (dto.Year < 1800)
+            {
+                TempData["Error"] = $"No se puede agregar '{dto.Titulo}': el año ({dto.Year}) es anterior a 1800.";
+                return RedirectToAction("Search", new { title = dto.Titulo });
+            }
+
             var libroCreado = await _apiClient.AddBookAsync(dto);
 
             if (libroCreado == null)
             {
                 TempData["Error"] = "No se pudo agregar el libro.";
-                return RedirectToAction(nameof(Search));
+                return RedirectToAction("Search", new { title = dto.Titulo });
             }
 
             TempData["Success"] = $"'{libroCreado.Titulo}' agregado correctamente.";

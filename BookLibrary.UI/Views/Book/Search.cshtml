@@ -1,5 +1,10 @@
 ﻿@model List<BookLibrary.UI.Models.BookSearched>
 
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
 <h2>Buscar libro</h2>
 
 <form asp-action="Search" method="post" class="mb-4">
@@ -9,10 +14,7 @@
     </div>
 </form>
 
-@if (!Model.Any())
-{
-    <p>No se encontraron libros con ese título. Probá con otra búsqueda.</p>
-}else if (Model.Any())
+@if (Model.Any())
 {
     <div class="row">
         @foreach (var libro in Model)
@@ -43,4 +45,8 @@
             </div>
         }
     </div>
+}
+else if (!string.IsNullOrWhiteSpace(ViewBag.Title as string))
+{
+    <p>No se encontraron libros con ese título. Probá con otra búsqueda.</p>
 }
