@@ -81,6 +81,20 @@ namespace BookLibrary.API.Controllers
             }
         }
 
+        [HttpPut("loan")]
+        public async Task<IActionResult> Loan([FromQuery] string codigo)
+        {
+            try
+            {
+                var libroPrestado = await _bookServices.LoanBookAsync(codigo);
+                return Ok(libroPrestado);
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
+        }
+
         // DELETE: api/book?codigo=/works/OL18108064W
         [HttpDelete]
         public async Task<IActionResult> Delete([FromQuery] string codigo)

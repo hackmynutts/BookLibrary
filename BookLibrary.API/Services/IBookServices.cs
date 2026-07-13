@@ -10,6 +10,7 @@ namespace BookLibrary.API.Services
         Task<List<BookDTO>> GetAllBooksAsync();
         Task<BookDTO> AddBookAsync(BookAddDTO dto);
         Task<BookDTO> UpdateBookAsync(string codigo, BookEditDTO dto);
+        Task<BookDTO> LoanBookAsync(string codigo);
         Task<bool> DeleteBookAsync(string codigo);
 
     }

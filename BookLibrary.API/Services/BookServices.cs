@@ -92,6 +92,31 @@ namespace BookLibrary.API.Services
             };
         }
 
+        //prestar un libro
+        public async Task<BookDTO> LoanBookAsync(string codigo)
+        {
+            Book? existingBook = await _repository.GetBookByCodigoAsync(codigo);
+            if (existingBook == null)
+                throw new KeyNotFoundException($"No se encontró el libro con código {codigo}");
+
+            existingBook.Estado = Estado.Prestado;
+
+            Book? updatedBook = await _repository.UpdateBookAsync(existingBook);
+            if (updatedBook == null)
+                throw new Exception("Error al actualizar el libro");
+
+            return new BookDTO
+            {
+                Codigo = updatedBook.Codigo,
+                Titulo = updatedBook.Titulo,
+                Autor = updatedBook.Autor,
+                Year = updatedBook.Year,
+                Publisher = updatedBook.Publisher,
+                ImageUrl = updatedBook.ImageUrl,
+                Estado = updatedBook.Estado
+            };
+        }
+
         //eliminar un libro
         public async Task<bool> DeleteBookAsync(string codigo)
         {

@@ -19,6 +19,12 @@ namespace BookLibrary.UI.Controllers
             var libros = await _apiClient.GetAllBooksAsync();
             return View(libros);
         }
+        // GET: /Book
+        public async Task<IActionResult> Details(string codigo)
+        {
+            var libro = await _apiClient.GetBookByCodeAsync(codigo);
+            return View(libro);
+        }
 
         // GET: /Book/Search
         [HttpGet]
@@ -74,6 +80,21 @@ namespace BookLibrary.UI.Controllers
             }
 
             TempData["Success"] = $"'{libroCreado.Titulo}' agregado correctamente.";
+            return RedirectToAction(nameof(Index));
+        }
+        // POST: /Book/Loan
+        [HttpPost]
+        public async Task<IActionResult> Loan(string codigo)
+        {
+            var libroPrestado = await _apiClient.LoanBookAsync(codigo);
+
+            if (libroPrestado == null)
+            {
+                TempData["Error"] = "No se pudo prestar el libro.";
+                return RedirectToAction(nameof(Index));
+            }
+
+            TempData["Success"] = $"'{libroPrestado.Titulo}' prestado correctamente.";
             return RedirectToAction(nameof(Index));
         }
 

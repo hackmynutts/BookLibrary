@@ -43,6 +43,15 @@ namespace BookLibrary.UI.Services
             return await response.Content.ReadFromJsonAsync<BookDTO>();
         }
 
+        public async Task<BookDTO?> LoanBookAsync(string codigo)
+        {
+            var url = $"api/book/loan?codigo={Uri.EscapeDataString(codigo)}";
+            var response = await _httpClient.PutAsync(url, null); 
+            if (!response.IsSuccessStatusCode)
+                return null;
+            return await response.Content.ReadFromJsonAsync<BookDTO>();
+        }
+
         // PUT api/book?codigo=...
         public async Task<BookDTO?> EditBookAsync(string codigo, BookEditDTO dto)
         {
