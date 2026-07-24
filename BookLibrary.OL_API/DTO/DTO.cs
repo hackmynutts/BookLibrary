@@ -27,7 +27,7 @@
         public string ImageUrl { get; set; } = string.Empty;
     }
 
-    // ===== Detalle (único libro) =====
+    // ===== Detalle único libro =====
     public class OpenLibraryWorkDetail
     {
         public string? title { get; set; }

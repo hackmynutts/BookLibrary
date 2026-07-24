@@ -43,17 +43,28 @@ else
                         <td>@libro.Year</td>
                         <td>@libro.Publisher</td>
                         <td>
-                            @if (libro.Estado == Estado.Prestado)
+                            @switch(libro.Estado)
                             {
-                                <span class="text-danger">@libro.Estado</span>
-                            }
-                            else if (libro.Estado == Estado.Reservado)
-                            {
-                                <span class="text-warning">@libro.Estado</span>
-                            }
-                            else
-                            {
-                                <span class="text-success">@libro.Estado</span>
+                                case Estado.Disponible:
+                                    <span class="text-success">@Html.DisplayFor(modelItem => libro.Estado)</span>
+                                    break;
+                                case Estado.Prestado:
+                                    <span class="text-danger">@Html.DisplayFor(modelItem => libro.Estado)</span>
+                                    break;
+                                case Estado.Quiero:
+                                    <span class="text-info">@Html.DisplayFor(modelItem => libro.Estado)</span>
+                                    break;
+                                case Estado.Pendiente_Lectura:
+                                    <span class="text-warning">@Html.DisplayFor(modelItem => libro.Estado)</span>
+                                    break;
+                                case Estado.Leido:
+                                    <span class="text-secondary-emphasis">@Html.DisplayFor(modelItem => libro.Estado)</span>
+                                    break;
+                                case Estado.Reservado:
+                                    <span class="text-danger-emphasis">@Html.DisplayFor(modelItem => libro.Estado)</span>
+                                    break;
+                                default:
+                                    break;
                             }
                         </td>
                         <td>

@@ -1,10 +1,17 @@
-﻿namespace BookLibrary.API.Models
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace BookLibrary.API.Models
 {
     public enum Estado
     {
         Disponible,
         Prestado,
-        Reservado
+        Reservado,
+        [Display(Name = "Pendiente de lectura")]
+        Pendiente_Lectura,
+        Leido,
+        [Display(Name = "Quiero leerlo")]
+        Quiero
     }
     public class Book
     {
